@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function loadData(){
+    fetch("https://fakestoreapi.com/products")
+    .then(function(response){
+      return response.json();
+    })
+    .then(function(data){
+      document.getElementById("img1").src=data[0].image;
+      document.getElementById("title1").innerText=data[0].title;
+
+      document.getElementById("img2").src=data[1].image
+      document.getElementById("title2").innerText=data[1].title
+    });
+  }
+  </script>
+</head>
+<body onload="loadData()">
+  <img id="img2" width="200">
+  <p id="title1"></p>
+
+  <img id="img1" width="200">
+  <p id="title2"></p>
+</body>
+</html>

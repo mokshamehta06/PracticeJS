@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: black;color: white;font-size: 20px;display: flex;justify-content: center;align-items: center;height: 100vh;">
+  <div class="first">
+    <h1>Honest Person is the best Person</h1>
+    <button style="align-items: center;justify-content: center;margin-left: 170px;">Random Quote Genrator</button>
+  </div>
+</body>
+<script>
+  const quotes = [
+  "Success is not final, failure is not fatal.",
+  "Consistency beats motivation.",
+  "Hard work beats talent when talent doesn't work hard.",
+  "Dream big, start small, act now.",
+  "Comfort zone is a beautiful place, but nothing grows there.",
+  "Action is the foundational key to success.",
+  "Discipline is choosing what you want most over what you want now."
+];
+const quote=document.querySelector('h1');
+const button = document.querySelector('button');
+button.addEventListener('click',()=>{
+  const index=Math.floor(Math.random()*quotes.length);
+  quote.innerText=quotes[index];
+})
+
+</script>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: black;">
+ <div id="box">
+   <button style="background-color:red;">Red</button>
+  <button style="background-color: Blue">Blue</button>
+  <button style="background-color: orange;">Orange</button>
+  <button style="background-color: Pink">Pink</button>
+ </div>
+</body>
+<script>
+  const box = document.getElementById('box');
+  box.addEventListener('click',(e)=>{
+    const btn = e.target;
+    if(btn.tagName ==="BUTTON"){
+      document.body.style.backgroundColor=btn.style.backgroundColor;
+    }
+  });
+</script>
+</html>

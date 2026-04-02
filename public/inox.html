@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+  <title>Movie Booking</title>
+</head>
+
+<style>
+  body{
+    background-color: black;
+    color: aliceblue;
+  }
+  .modal-header dl{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  h2{
+    margin-bottom: 20px;
+  }
+  dt{
+    font-weight: 500;
+    color: #bbb;
+  }
+  button{
+    margin-top: 25px;
+  }
+  select{
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+</style>
+
+<body>
+  <h2>Movie</h2>
+
+  <div class="modal-header">
+    <dl>
+      <dt>Movie</dt>
+      <select id="movieSelect">
+        <option>Top Gun: Maverick</option>
+        <option>Oppenheimer</option>
+        <option>Inception</option>
+      </select>
+
+      <dt>Theatre</dt>
+      <select id="theatre">
+        <option>INOX Laserplex</option>
+        <option>PVR Cinemas</option>
+        <option>Cinepolis</option>
+      </select>
+
+      <dt>Date</dt>
+      <select id="date">
+        <option>Today</option>
+        <option>Tomorrow</option>
+        <option>Weekend</option>
+      </select>
+
+      <dt>Seats</dt>
+      <select id="seats">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+      </select>
+    </dl>
+  </div>
+
+  <button class="btn btn-danger" onclick="submit()">
+    <span class="bi bi-ticket-perforated"></span>
+    Submit
+  </button>
+
+  <div id="output" class="mt-3"></div>
+
+  <script src="../node_modules/jquery/dist/jquery.js"></script>
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+
+<script>
+  function submit(){
+    let movie   = document.getElementById("movieSelect").value;
+    let theatre = document.getElementById("theatre").value;
+    let date    = document.getElementById("date").value;
+    let seats   = document.getElementById("seats").value;
+
+    document.getElementById("output").innerHTML =
+      "<b>Movie:</b> " + movie + "<br>" +
+      "<b>Theatre:</b> " + theatre + "<br>" +
+      "<b>Date:</b> " + date + "<br>" +
+      "<b>Seats:</b> " + seats;
+  }
+</script>
+</html>

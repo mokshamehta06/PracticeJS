@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+</head>
+<script>
+  function bodyload(){
+    x=document.getElementsByName("pay");
+    alert("Payment Methods are total "+ x.length);
+  }
+  function Submitload(){
+    Slected=document.querySelector("input[name='pay']:checked");
+    if(Slected == null){
+      alert("Please Select any option");
+    }
+    else{
+      alert("Submitted");
+    }
+  }
+</script>
+<body onload="bodyload()">
+  <fieldset>
+    <legend>Payment Methods</legend>
+    <input type="radio" name="pay" value="Cash">Cash
+    <input type="radio" name="pay" value="UPI">UPI
+    <input type="radio" name="pay" value="Credit Card">Credit Card
+    <input type="radio" name="pay" value="Master Card">Master Card
+  </fieldset>
+  <button onclick="Submitload()">Submit</button>
+</body>
+</html>

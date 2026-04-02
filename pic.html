@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    var margin = 50;
+    function MoveClick(){
+      margin+=50;
+      document.getElementById("pic").style.marginLeft=margin+"px"
+    }
+    function clearclick(){
+      margin = 50;
+      document.getElementById("pic").style.marginLeft=margin+"px";
+    }
+  </script>
+</head>
+<body>
+  <button onclick="MoveClick()">MOVE</button>
+  <button onclick="clearclick()">clear click</button>
+  <div>
+    <img src="Moksha.jpg" alt="Moksha" width="100" id="pic">
+  </div>
+</body>
+</html>

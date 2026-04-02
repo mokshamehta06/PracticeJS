@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function countrychanged(){
+      var CountryName = document.getElementById("lsCountries").value
+      var txtMobile = document.getElementById("txtMobile");
+      if(CountryName == "India"){
+        txtMobile.placeholder="+91 and 10 digits";
+        regExp =/ \+91\d{10}/;
+      }
+      else if(CountryName == "USA"){
+        txtMobile.placeholder="+1";
+        regExp =/ \+\(1\)\(\d{3}\)\s\d{3}-\d{4}/; //+1(123) 123-1234
+      }
+      else{
+         txtMobile.placeholder="+";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Verify Mobile</h2>
+
+  <dl>
+     <dt>Your Country</dt>
+    <dd>
+      <select id="lsCountries" onchange="countrychanged()">
+        <option>Select Country</option>
+        <option>India</option>
+       <option>USA</option>
+       <option>UK</option>
+      </select>
+    </dd>
+    <dt>Your Moblie</dt>
+    <dd>
+      <input type="text" id="txtMobile" placeholder="Enter Mobile">
+    </dd>
+  </dl>
+  <button>Submit</button>
+</body>
+</html>

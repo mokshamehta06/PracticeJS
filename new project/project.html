@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple E-Commerce</title>
+    <script type="text/javascript">
+      function LoadCategories(){
+        fetch("https://fakestoreapi.com/products/categories")
+        .then(function(response){
+          return response.json();
+        })
+        .then(function(categories){
+          for(var category of categories){
+            var option =document.createElement("option");
+            option.text=category;
+            option.value=category;
+            document.getElementById("lstcategories").appendChild(option);
+          }
+        })
+      }
+
+      function bodyload(){
+        LoadCategories();
+      }
+    </script>
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background: #222;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Banner */
+.banner {
+    background: #f4f4f4;
+    padding: 40px;
+    text-align: center;
+}
+
+/* Products */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    width: 220px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+}
+
+.card button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.banner {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+#lstcategories {
+    width: 350px;
+    padding: 12px;
+}
+
+
+</style>
+
+<body onload="bodyload()">
+
+    <!-- Header -->
+    <header class="navbar">
+        <h1>MyShop</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Cart</a>
+            <a href="#">Login</a>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    
+    <div class="banner">
+    <label >Select category</label>
+     <select id="lstcategories">
+
+     </select>
+</div>
+     </section>
+    <section class="products">
+        <div class="card">
+            <img src="https://via.placeholder.com/200" alt="product">
+            <h3>Product 1</h3>
+            <p>₹999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200" alt="product">
+            <h3>Product 2</h3>
+            <p>₹1499</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200" alt="product">
+            <h3>Product 3</h3>
+            <p>₹1999</p>
+            <button>Add to Cart</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 MyShop | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

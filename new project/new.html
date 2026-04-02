@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+
+     <style>
+        body{
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .container{
+            display: flex;
+            gap: 40px;
+        }
+
+        .left img{
+            width: 300px;
+            height: 400px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        .rating-box{
+            background-color: green;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            width: 60px;
+            text-align: center;
+        }
+
+        .reviews{
+            margin-left: 15px;
+            color: gray;
+            font-weight: bold;
+        }
+
+        .price{
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        .old-price{
+            color: gray;
+            text-decoration: line-through;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        ul{
+            margin-top: 10px;
+        }
+
+        li{
+            margin-bottom: 8px;
+        }
+
+        .tag{
+            color: green;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+    </style>
+  <script>
+
+    function bodyload(){
+      fetch("flipkart.json")
+      .then(function(response){
+        return response.json();
+      })
+      .then(function(product){
+        document.getElementById("productImage").src=product.photo;
+
+        document.getElementById("productTitle").innerText=product.title;
+      document.getElementById("productRating").innerText=product.rating.rate;
+      document.getElementById("productReview").innerText=product.rating.reiew;
+      
+      document.getElementById("productPrice").innerHTML="₹" + product.price +
+      "<span class='old-price'> ₹ " + product.actualPrice + "</span>";
+})
+      
+    }
+  </script>
+</head>
+<body onload="bodyload()">
+
+    <div class="container">
+
+        <div class="left">
+            <img id="productImage">
+        </div>
+
+        <div class="right">
+            <h2 id="productTitle"></h2>
+
+            <div style="display:flex; align-items:center;">
+                <div class="rating-box">
+                    <span id="productRating"></span> ★
+                </div>
+                <div class="reviews" id="productReviews"></div>
+            </div>
+
+            <div class="price" id="productPrice"></div>
+
+            <h3>Offers</h3>
+            <ul id="offerList"></ul>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
